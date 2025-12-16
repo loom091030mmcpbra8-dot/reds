@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Segundo Semestre</title>
+</head>
+<body>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 30px;
+            background: linear-gradient(135deg, #9ddebdff, #9fa7e0ff);
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            color: #fff;
+            background-color: #e67e22;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            max-width: 700px;
+            margin: 30px auto;
+        }
+        li {
+            background: #e4e4e4ff;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+        li:hover {
+            transform: scale(1.03);
+            background-color: #5b4521ff;
+        }
+        .nombre {
+            color: #2980b9;
+        }
+        .calificacion {
+            color: #27ae60;
+        }
+        .grupo {
+            color: #8e44ad;
+        }
+        button {
+            background-color: #27ae60;
+            color: #fff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #2ecc71;
+        }
+        a {
+            display: flex;
+            justify-content: center;
+            margin-top: 25px;
+            text-decoration: none;
+        }
+    </style>
+
+<h1>TERCER SEMESTRE</h1>
+
+<ul>
+{% for a in alumnos %}
+    <li>{{ a.nombre }} — {{ a.calificacion }} — Grupo {{ a.grupo }}</li>
+{% endfor %}
+</ul>
+
+<br>
+<a href="/cuadro"><button>Regresar</button></a>
+
+</body>
+</html> 

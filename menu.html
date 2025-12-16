@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Menú Creativo</title>
+<style>
+  body {
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb, #a1c4fd, #c2e9fb);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Fondo animado con brillo */
+  body::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.08) 1%, transparent 1%) repeat;
+    background-size: 60px 60px;
+    animation: moveBackground 25s linear infinite;
+    z-index: 0;
+  }
+
+  @keyframes moveBackground {
+    from {transform: translate(0,0);}
+    to {transform: translate(-60px,-60px);}
+  }
+
+  /* Título gigante de fondo */
+  .background-title {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 160px;
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.1);
+    letter-spacing: 14px;
+    user-select: none;
+    pointer-events: none;
+    white-space: nowrap;
+    text-align: center;
+    animation: fadeIn 2s ease-in-out;
+  }
+
+  /* Contenedor del menú */
+  .menu {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 35px;
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+    z-index: 1;
+    max-width: 340px;
+    width: 80%;
+    animation: slideUp 1.5s ease-out;
+  }
+
+  .menu a {
+    text-decoration: none;
+  }
+
+  /* Botones con colores llamativos */
+  .menu button {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(90deg, #ff6f61, #ff9671, #ffc75f);
+  }
+
+  .menu button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    background: linear-gradient(90deg, #845ec2, #d65db1, #ff6f61);
+  }
+
+  .menu button:active {
+    transform: scale(0.97);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  }
+
+  /* Animaciones */
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translate(-50%, -60%);}
+    to {opacity: 1; transform: translate(-50%, -50%);}
+  }
+
+  @keyframes slideUp {
+    from {opacity: 0; transform: translateY(50px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+</style>
+</head>
+<body>
+
+<div class="background-title">RED CECY</div>
+
+<div class="menu">
+    <a href="/profile"><button>👤 Mi Perfil</button></a>
+    <a href="/publicaciones"><button>📝 Publicaciones</button></a>
+    <a href="/asis"><button>📅 Asistencias</button></a>
+    <a href="/cuadro"><button>🏆 Cuadro de Honor</button></a>
+    <a href="/juegooooo"><button>🎮 Juego</button></a>
+    <a href="/reto"><button>🔥 Reto</button></a>
+     <a href="/"><button> Salir</button></a>
+</div>
+
+</body>
+</html>

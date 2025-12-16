@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cecy — Bienvenida</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;600;800&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0f1025;
+      --bg2:#2b2d64;
+      --accent:#ff7eb6;
+      --accent-2:#7cf4ff;
+      --text:#f7f8fb;
+      --muted:#c8c9d5;
+      --glass:rgba(255,255,255,0.08);
+      --border:rgba(255,255,255,0.18);
+    }
+    *{box-sizing:border-box}
+    html,body{
+      height:100%;
+      margin:0;
+      background: radial-gradient(1200px 600px at 10% 10%, var(--bg2), transparent 60%),
+                  radial-gradient(900px 500px at 90% 70%, #16204a, transparent 50%),
+                  linear-gradient(120deg, #0b0d1d, var(--bg1) 60%, #111336);
+      color:var(--text);
+      font-family: 'Nunito', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    }
+    .stars::before, .stars::after{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:
+        radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.7), transparent 50%),
+        radial-gradient(1.5px 1.5px at 70% 20%, rgba(255,255,255,0.5), transparent 50%),
+        radial-gradient(2px 2px at 50% 80%, rgba(255,255,255,0.6), transparent 50%),
+        radial-gradient(1px 1px at 85% 55%, rgba(255,255,255,0.4), transparent 50%),
+        radial-gradient(1.5px 1.5px at 35% 65%, rgba(255,255,255,0.6), transparent 50%);
+      animation: twinkle 6s linear infinite;
+      pointer-events:none;
+    }
+    .stars::after{filter: blur(1px); opacity:.6; animation-duration: 9s;}
+    @keyframes twinkle { 
+      0%,100%{opacity:.6} 50%{opacity:1}
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:4rem 1.5rem;
+      position:relative;
+    }
+
+    .card{
+      width:min(920px, 92vw);
+      padding:3.5rem 3rem;
+      border-radius:24px;
+      background:linear-gradient(120deg, var(--glass), rgba(255,255,255,0.04));
+      border:1px solid var(--border);
+      backdrop-filter: blur(18px) saturate(120%);
+      box-shadow:
+        0 30px 60px rgba(0,0,0,0.45),
+        inset 0 0 0 1px rgba(255,255,255,0.05);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .orb, .orb2{
+      position:absolute;
+      width:260px; height:260px;
+      border-radius:50%;
+      filter: blur(28px);
+      opacity:.5;
+    }
+    .orb{
+      background: radial-gradient(closest-side, var(--accent), transparent);
+      top:-60px; left:-60px;
+      animation: float1 12s ease-in-out infinite;
+    }
+    .orb2{
+      background: radial-gradient(closest-side, var(--accent-2), transparent);
+      bottom:-80px; right:-60px;
+      animation: float2 13s ease-in-out infinite;
+    }
+    @keyframes float1 { 
+      0%,100%{transform:translateY(0) translateX(0)} 
+      50%{transform:translateY(10px) translateX(12px)} 
+    }
+    @keyframes float2 { 
+      0%,100%{transform:translateY(0) translateX(0)} 
+      50%{transform:translateY(-12px) translateX(-10px)} 
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:.8rem;
+    }
+    .logo{
+      width:44px; height:44px;
+      border-radius:12px;
+      background:
+        conic-gradient(from 220deg at 50% 50%, var(--accent), var(--accent-2), #a98bff, var(--accent));
+      box-shadow: 0 10px 30px rgba(127,220,255,0.35);
+      border:1px solid rgba(255,255,255,0.25);
+    }
+    .title{
+      font-family: 'Playfair Display', serif;
+      font-weight:700;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      letter-spacing:.4px;
+      margin:0;
+    }
+    .subtitle{
+      font-weight:600;
+      color:var(--muted);
+      margin:.3rem 0 1.6rem 0;
+      font-size: clamp(.95rem, 2.2vw, 1.1rem);
+    }
+
+    .inspire{
+      margin: 1.2rem 0 2rem 0;
+      line-height:1.7;
+      font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+    }
+    .inspire strong{
+      color:#ffe7f2;
+      font-weight:800;
+    }
+    .quote{
+      font-family:'Playfair Display', serif;
+      font-size: clamp(1.2rem, 3vw, 1.6rem);
+      color:#fff;
+      margin: 1rem 0 2rem 0;
+    }
+
+    .cta{
+      display:flex; gap:1rem; flex-wrap:wrap;
+    }
+    .btn{
+      appearance:none;
+      border:none;
+      border-radius:14px;
+      padding:.9rem 1.2rem;
+      font-weight:800;
+      letter-spacing:.3px;
+      cursor:pointer;
+      transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+    }
+    .btn-primary{
+      background: linear-gradient(135deg, var(--accent), #ff9bd4);
+      color:#180a1b;
+      box-shadow: 0 10px 24px rgba(255,126,182,0.35);
+    }
+    .btn-primary:hover{ transform: translateY(-2px); box-shadow:0 16px 28px rgba(255,126,182,0.45);}
+    .btn-ghost{
+      background: rgba(255,255,255,0.08);
+      color:var(--text);
+      border:1px solid rgba(255,255,255,0.22);
+    }
+    .btn-ghost:hover{ transform: translateY(-2px); background: rgba(255,255,255,0.12); }
+
+    .footer{
+      margin-top:2rem;
+      display:flex; gap:1.2rem; align-items:center; color:var(--muted);
+      font-size:.95rem;
+    }
+    .chip{
+      padding:.45rem .8rem;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.07);
+      color:#e9eaf6;
+    }
+
+    @media (max-width:560px){
+      .card{ padding:2.4rem 1.6rem;}
+      .title{ font-size:2.2rem;}
+      .inspire{ font-size:1.05rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <main class="wrap">
+    <section class="card" aria-label="Portada de bienvenida">
+      <div class="orb"></div>
+      <div class="orb2"></div>
+
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <h1 class="title">Bienvenid@ a Cecy</h1>
+      </div>
+      <p class="subtitle">Red social para crear, compartir y brillar en comunidad.</p>
+
+      <p class="inspire">
+        Aquí, cada conexión es una chispa, y cada historia encuentra un hogar. 
+        <strong>Cecy</strong> es el lugar donde tu voz florece y tus ideas se vuelven puentes:
+        entre lo que sueñas y lo que juntas podemos construir.
+      </p>
+
+      <blockquote class="quote">
+        “EXPLORA RED CECY.”
+      </blockquote>
+
+      <div class="cta">
+        <a href="/regis">  <button class="btn btn-primary">Ingresar</button>
+       </a>
+    
+      </div>
+
+    </section>
+  </main>
+  
+</body>
+</html>

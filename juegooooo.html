@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Adivina el número</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: white;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    padding: 30px 40px;
+    border-radius: 15px;
+    text-align: center;
+    width: 300px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+  }
+
+  h2 {
+    margin-bottom: 20px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    font-size: 18px;
+    margin-bottom: 15px;
+    text-align: center;
+    outline: none;
+  }
+
+  button {
+    width: 100%;
+    padding: 10px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #ffffff;
+    color: #2575fc;
+    font-weight: bold;
+    transition: 0.2s;
+  }
+
+  button:hover {
+    background: #dfe9ff;
+  }
+
+  #msg {
+    margin-top: 15px;
+    font-size: 20px;
+    font-weight: bold;
+    min-height: 28px;
+  }
+</style>
+
+</head>
+<body>
+
+<div class="card">
+  <h2>Adivina el número (1-50)</h2>
+
+  <input id="guess" type="number" min="1" max="50" placeholder="Tu número...">
+  <button onclick="check()">Probar</button>
+
+  <p id="msg"></p>
+</div>
+
+<script>
+let num = Math.floor(Math.random() * 50) + 1;
+
+function check() {
+  let g = Number(document.getElementById("guess").value);
+  let msg = document.getElementById("msg");
+
+  if (!g) {
+    msg.textContent = "Ingresa un número";
+    return;
+  }
+
+  if (g === num) msg.textContent = "¡Correcto! 🎉";
+  else if (g > num) msg.textContent = "Muy alto ⬆";
+  else msg.textContent = "Muy bajo ⬇";
+}
+</script>
+<a href="/menu"><button>⬅ Regresar</button></a>
+
+</body>
+</html>

@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="profile-container">
+    <h2>✨ Bienvenido, {{ user.username }}</h2>
+
+    <!-- Botón para ir al menú principal -->
+    <a href="/menu" class="menu-btn">🏠 Ir al Menú Principal</a>
+
+    <div class="card">
+        <h3>📩 Solicitudes de amistad</h3>
+        <ul>
+            {% if requests %}
+                {% for req in requests %}
+                    <li>
+                        <span class="friend-name">{{ req[1] }}</span>
+                        <form action="/confirm_friend" method="post" style="display:inline;">
+                            <input type="hidden" name="friend_id" value="{{ req[0] }}">
+                            <button type="submit" class="accept-btn">Aceptar ✅</button>
+                        </form>
+                        <form action="/reject_friend" method="post" style="display:inline;">
+                            <input type="hidden" name="friend_id" value="{{ req[0] }}">
+                            <button type="submit" class="reject-btn">Rechazar ❌</button>
+                        </form>
+                    </li>
+                {% endfor %}
+            {% else %}
+                <li class="empty">No tienes solicitudes pendientes</li>
+            {% endif %}
+        </ul>
+    </div>
+
+    <div class="card">
+        <h3>➕ Agregar amigo</h3>
+        <form action="/add_friend" method="post" class="add-form">
+            <input type="text" name="friend_username" placeholder="Usuario del amigo" required>
+            <button type="submit" class="send-btn">Enviar solicitud 🚀</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>👥 Tus amigos</h3>
+        <ul>
+            {% if friends %}
+                {% for friend in friends %}
+                    <li class="friend-item">🌸 {{ friend[0] }}</li>
+                {% endfor %}
+            {% else %}
+                <li class="empty">No tienes amigos aún</li>
+            {% endif %}
+        </ul>
+    </div>
+</div>
+
+<style>
+/* Fondo general */
+.profile-container {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+    min-height: 100vh;
+    padding: 30px;
+    text-align: center;
+}
+
+/* Títulos */
+.profile-container h2 {
+    color: #4a47a3;
+    margin-bottom: 20px;
+    font-size: 2em;
+}
+
+/* Botón menú principal */
+.menu-btn {
+    display: inline-block;
+    margin-bottom: 25px;
+    padding: 12px 20px;
+    background: #6a82fb;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.menu-btn:hover {
+    background: #fc5c7d;
+    transform: scale(1.05);
+}
+
+/* Tarjetas */
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px auto;
+    width: 80%;
+    max-width: 600px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    text-align: left;
+}
+
+/* Listas */
+.card ul {
+    list-style: none;
+    padding: 0;
+}
+.card li {
+    margin: 10px 0;
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+}
+.card li:last-child {
+    border-bottom: none;
+}
+.friend-name {
+    font-weight: bold;
+    color: #333;
+}
+
+/* Botones de solicitudes */
+.accept-btn, .reject-btn, .send-btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-left: 8px;
+    transition: 0.3s;
+}
+.accept-btn {
+    background: #4caf50;
+    color: white;
+}
+.accept-btn:hover {
+    background: #45a049;
+}
+.reject-btn {
+    background: #f44336;
+    color: white;
+}
+.reject-btn:hover {
+    background: #d32f2f;
+}
+.send-btn {
+    background: #6a82fb;
+    color: white;
+    margin-top: 10px;
+}
+.send-btn:hover {
+    background: #fc5c7d;
+}
+
+/* Inputs */
+.add-form input {
+    padding: 10px;
+    border: 2px solid #6a82fb;
+    border-radius: 6px;
+    width: 70%;
+    outline: none;
+    transition: 0.3s;
+}
+.add-form input:focus {
+    border-color: #fc5c7d;
+    box-shadow: 0 0 8px #fc5c7d;
+}
+
+/* Mensajes vacíos */
+.empty {
+    color: #777;
+    font-style: italic;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mini Red Social Bonita</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fad0c4, #fbc2eb, #a6c1ee);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    margin: 0;
+    padding: 20px;
+  }
+
+  @keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+
+  .container {
+    max-width: 700px;
+    margin: auto;
+    background: rgba(255,255,255,0.85);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  }
+
+  h2 {
+    text-align: center;
+    color: #333;
+    font-size: 28px;
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+  }
+
+  textarea, input[type="file"], input[type="text"], button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 12px;
+    border: none;
+    box-sizing: border-box;
+    font-size: 16px;
+    outline: none;
+  }
+
+  textarea#newPost {
+    height: 120px;
+    resize: vertical;
+  }
+
+  input[type="text"], textarea {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+  }
+
+  button {
+    background: linear-gradient(90deg, #ff416c, #ff4b2b);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
+
+  button:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  }
+
+  .post {
+    background: #fff;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+  }
+
+  .post:hover {
+    transform: scale(1.02);
+  }
+
+  .post img {
+    max-width: 100%;
+    border-radius: 12px;
+    margin-top: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  .comments {
+    margin-top: 15px;
+  }
+
+  .comment {
+    background: #f1f3f6;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+  }
+
+  .comment-input {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .comment-input textarea {
+    flex: 3;
+    height: 80px;
+    font-size: 15px;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+  }
+
+  .comment-input button {
+    flex: 1;
+    height: 80px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #36d1dc, #5b86e5);
+  }
+
+  .delete-btn {
+    background: linear-gradient(90deg, #ff6a00, #ee0979);
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    padding: 6px 10px;
+    font-size: 12px;
+    transition: 0.3s;
+  }
+
+  .delete-btn:hover {
+    transform: scale(1.1);
+    background: linear-gradient(90deg, #ee0979, #ff6a00);
+  }
+
+  a button {
+    margin-top: 20px;
+    background: linear-gradient(90deg, #00c6ff, #0072ff);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Crear Publicación</h2>
+  <input type="text" id="username" placeholder="Tu nombre de usuario">
+  <textarea id="newPost" placeholder="Escribe algo..."></textarea>
+  <input type="file" id="postImage" accept="image/*">
+  <button onclick="addPost()">Publicar</button>
+
+  <h2>Publicaciones</h2>
+  <div id="posts"></div>
+</div>
+
+<script>
+let posts = JSON.parse(localStorage.getItem('posts')) || [];
+
+function renderPosts() {
+  const container = document.getElementById('posts');
+  container.innerHTML = '';
+  posts.slice().reverse().forEach(p => {
+    const div = document.createElement('div');
+    div.className = 'post';
+
+    div.innerHTML = `
+      <p><strong>${p.user}</strong> publicó:</p>
+      <p>${p.content}</p>
+      ${p.image ? '<img src="'+p.image+'">' : ''}
+      <button class="delete-btn" onclick="deletePost(${p.id})">Eliminar publicación</button>
+      <div class="comments" id="comments-${p.id}"></div>
+      <div class="comment-input">
+        <textarea id="comment-${p.id}" placeholder="Escribe un comentario"></textarea>
+        <button onclick="addComment(${p.id})">Comentar</button>
+      </div>
+    `;
+    container.appendChild(div);
+
+    const commentsDiv = document.getElementById('comments-' + p.id);
+    p.comments.forEach((c, index) => {
+      const cdiv = document.createElement('div');
+      cdiv.className = 'comment';
+      cdiv.innerHTML = `<span>${c}</span>
+                        <button class="delete-btn" onclick="deleteComment(${p.id}, ${index})">Eliminar</button>`;
+      commentsDiv.appendChild(cdiv);
+    });
+  });
+}
+
+function addPost() {
+  const content = document.getElementById('newPost').value.trim();
+  const user = document.getElementById('username').value.trim() || "Anónimo";
+  const file = document.getElementById('postImage').files[0];
+  if (!content && !file) { alert('Escribe algo o selecciona una imagen'); return; }
+
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function(e) { savePost(user, content, e.target.result); }
+    reader.readAsDataURL(file);
+  } else {
+    savePost(user, content, null);
+  }
+}
+
+function savePost(user, content, image) {
+  const post = { id: Date.now(), user: user, content: content, image: image, comments: [] };
+  posts.push(post);
+  localStorage.setItem('posts', JSON.stringify(posts));
+  document.getElementById('newPost').value = '';
+  document.getElementById('postImage').value = '';
+  renderPosts();
+}
+
+function addComment(postId) {
+  const input = document.getElementById('comment-' + postId);
+  const text = input.value.trim();
+  if (!text) return;
+  const post = posts.find(p => p.id === postId);
+  post.comments.push(text);
+  localStorage.setItem('posts', JSON.stringify(posts));
+  input.value = '';
+  renderPosts();
+}
+
+function deleteComment(postId, index) {
+  const post = posts.find(p => p.id === postId);
+  post.comments.splice(index, 1);
+  localStorage.setItem('posts', JSON.stringify(posts));
+  renderPosts();
+}
+
+function deletePost(postId) {
+  posts = posts.filter(p => p.id !== postId);
+  localStorage.setItem('posts', JSON.stringify(posts));
+  renderPosts();
+}
+
+window.onload = renderPosts;
+</script>
+<a href="/menu"><button>Regresar</button></a>
+
+</body>
+</html>

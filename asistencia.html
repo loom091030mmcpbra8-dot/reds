@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Asistencia de {{ nombre_grupo }}</title>
+    <style>
+        /* CSS básico para la presentación */
+        body { font-family: sans-serif; margin: 20px; background-color: #f4f4f9; }
+        h1 { color: #333; border-bottom: 2px solid #ccc; padding-bottom: 10px; }
+        /* Tabla más angosta ahora que tiene menos columnas */
+        table { width: 60%; margin: 20px auto; border-collapse: collapse; background-color: white; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #007bff; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .asistio { background-color: #d4edda; color: #155724; } /* Estilo para alumno que asistió */
+        .falto { background-color: #f8d7da; color: #721c24; } /* Estilo para alumno que faltó */
+        .button-container { text-align: center; margin-top: 20px; }
+        .button-container button { padding: 10px 20px; background-color: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 1em; }
+        .button-container button:hover { background-color: #1e7e34; }
+        .regresar { display: block; margin-top: 20px; text-align: center; color: #007bff; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <h1>Lista de Asistencia - {{ nombre_grupo }}</h1>
+
+    <form method="POST">
+        <table>
+            <thead>
+                <tr>
+                    <th>NL</th>
+                    <th>Nombre del Alumno</th>
+                    <th>✅ Asistió</th> 
+                    <th>❌ Faltó</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for alumno_data in alumnos %}
+                    {% set nombre, estado = alumno_data %}
+                    <tr class="{{ estado }}">
+                        <td>{{ loop.index }}</td> 
+                        <td>{{ nombre }}</td>
+                        
+                        <td>
+                            <input 
+                                type="radio" 
+                                name="estado_{{ nombre }}" 
+                                value="asistio"
+                                {% if estado == 'asistio' %}checked{% endif %}
+                                required
+                            >
+                        </td>
+                        
+                        <td>
+                            <input 
+                                type="radio" 
+                                name="estado_{{ nombre }}" 
+                                value="falto"
+                                {% if estado == 'falto' %}checked{% endif %}
+                                required
+                            >
+                        </td>
+                        
+                        </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="button-container">
+            <button type="submit">Guardar Asistencia</button>
+        </div>
+    </form>
+
+    <a href="{{ url_for('menu_principal') }}" class="regresar">Regresar al Menú Principal</a>
+
+</body>
+</html>

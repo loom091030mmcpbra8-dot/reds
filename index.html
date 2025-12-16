@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cuadro de Honor</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            /* Imagen de fondo en toda la página */
+            background-image: url("https://i.pinimg.com/736x/b5/57/0e/b5570e8488686a615e76a2501c098cd1.jpg"); 
+            background-size: cover;       /* tamaño de la pantalla */
+            background-repeat: no-repeat; /* NOREPETIR */
+            background-attachment: fixed; /* fondo  fijo */
+            background-position: center;  
+            color: #333;
+
+        }
+    
+        .banner {
+            width: 100%;
+            height: 200px;
+           
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffffff;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.6);
+        }
+        .banner h1 {
+            font-size: 42px;
+            margin: 0;
+            font-weight: bold;
+        }
+        h2 {
+            text-align: center;
+            margin-top: 30px;
+            color: #ffffffff;
+        }
+        .container{
+            width: 100%;
+            height: 200px;
+           
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #050505ff;
+            text-shadow: 2px 2px 5px rgba(66, 53, 53, 0.6);
+            
+        }
+        .menu {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+        }
+        .menu a {
+            text-decoration: none;
+            margin: 10px 0;
+        }
+        .menu button {
+            background-color: #dadcddff;
+            color: #000000ff;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .menu button:hover {
+            background-color: #2980b9;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+<!-- Banner superior -->
+<div class="banner">
+    <h1>🌟 CUADRO DE HONOR 🌟</h1>
+</div>
+<div class="container">
+<h2>"Porque las recompenzas son grandes cuando existe interes, dedicación y resiliencia". A continuación te presentamos
+a las personitas que con gran esfuerzo lograron alcanzar el reconocimiento de alumnos destacados</h2> 
+</div>
+
+<div class="menu">
+    <a href="/primer"><button>PRIMER SEMESTRE</button></a>
+    <a href="/tercer"><button>TERCER SEMESTRE</button></a>
+    <a href="/quinto"><button>QUINTO SEMESTRE</button></a>
+</div>
+<a href="/menu"><button>⬅ Regresar</button></a>
+</body>
+</html>

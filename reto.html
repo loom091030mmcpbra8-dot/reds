@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reto del Contador</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #121212;
+    color: white;
+    text-align: center;
+    padding-top: 80px;
+  }
+
+  .box {
+    background: #1e1e1e;
+    padding: 30px;
+    width: 300px;
+    margin: auto;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(255,255,255,0.1);
+  }
+
+  #count {
+    font-size: 50px;
+    margin: 20px 0;
+    font-weight: bold;
+  }
+
+  button {
+    padding: 10px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 5px;
+    font-weight: bold;
+  }
+
+  #start {
+    background: #4caf50;
+    color: white;
+  }
+
+  #stop {
+    background: #f44336;
+    color: white;
+  }
+</style>
+
+</head>
+<body>
+
+<div class="box">
+  <h2>🎯 Reto: Detén el contador en 1000</h2>
+  <p id="count">0</p>
+
+  <button id="start" onclick="start()">Iniciar</button>
+  <button id="stop" onclick="stop()">Detener</button>
+
+  <p id="msg"></p>
+</div>
+
+<script>
+let n = 0;
+let interval = null;
+
+function start() {
+  if (interval) return;
+
+  interval = setInterval(() => {
+    n += Math.floor(Math.random() * 20) + 1;
+    document.getElementById("count").textContent = n;
+  }, 80);
+}
+
+function stop() {
+  clearInterval(interval);
+  interval = null;
+
+  let msg = document.getElementById("msg");
+
+  if (n === 1000) msg.textContent = "¡Perfecto! 🎉 Llegaste a 1000 exactos.";
+  else msg.textContent = "Fallaste 😅 — Obtuviste: " + n;
+}
+</script>
+<a href="/menu"><button>⬅ Regresar</button></a>
+
+</body>
+</html>
